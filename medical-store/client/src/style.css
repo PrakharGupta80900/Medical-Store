@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #qr, #qr * {
+    visibility: visible;
+  }
+  #qr {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
