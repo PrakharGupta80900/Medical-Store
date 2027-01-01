@@ -20,12 +20,12 @@ const BloodTest = mongoose.model('BloodTest', new mongoose.Schema({
   price: { type: Number, min: 0 },
   fasting: Boolean
 }));
-const storeKeys = ['name', 'owner', 'about', 'dl', 'valid', 'gst', 'pharm', 'reg', 'contact'];
+const storeKeys = ['name', 'owner', 'photo', 'about', 'dl', 'valid', 'gst', 'pharm', 'reg', 'contact'];
 const Store = mongoose.model('Store', new mongoose.Schema(Object.fromEntries(storeKeys.map(k => [k, String]))));
 
 const app = express();
 app.set('trust proxy', 1);
-app.use(express.json({ limit: '50kb' }));
+app.use(express.json({ limit: '2mb' }));
 
 const same = (a, b) => crypto.timingSafeEqual(...[a, b].map(v => crypto.createHash('sha256').update(String(v)).digest()));
 const auth = (req, res, next) => {

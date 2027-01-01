@@ -563,6 +563,51 @@ export default function Admin() {
                 run(() => api('/store', 'PUT', store), 'Details saved');
               }}
             >
+              <div className="mb-4 flex flex-col sm:flex-row sm:items-center gap-4 pb-4 border-b border-slate-200">
+                <div className="h-20 w-20 rounded-lg border border-slate-200 bg-slate-100 overflow-hidden flex items-center justify-center shrink-0">
+                  {store.photo ? (
+                    <img
+                      src={store.photo}
+                      alt="Owner"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-xs text-slate-400">No photo</span>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  <label className="block text-sm font-medium text-slate-700">
+                    Owner photo
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={e => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        if (file.size > 1.5 * 1024 * 1024) {
+                          showToast('Image must be under 1.5 MB', 'error');
+                          return;
+                        }
+                        const reader = new FileReader();
+                        reader.onload = () =>
+                          setStore(prev => ({ ...prev, photo: reader.result }));
+                        reader.readAsDataURL(file);
+                      }}
+                      className="mt-1 block text-xs text-slate-600 file:mr-3 file:rounded-md file:border file:border-slate-300 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-slate-700 hover:file:bg-slate-50 cursor-pointer"
+                    />
+                  </label>
+                  {store.photo && (
+                    <button
+                      type="button"
+                      onClick={() => setStore({ ...store, photo: '' })}
+                      className="rounded border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100 cursor-pointer"
+                    >
+                      Remove photo
+                    </button>
+                  )}
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {Object.entries(labels).map(([k, label]) => {
                   const isLong = k === 'about' || k === 'contact';

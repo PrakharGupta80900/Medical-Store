@@ -112,16 +112,16 @@ export default function Public() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <header className="bg-emerald-700 text-white border-b border-emerald-800">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-800 text-white text-xl font-bold shrink-0">
+        <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-3 sm:py-5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <span className="inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-emerald-800 text-white text-base sm:text-xl font-bold shrink-0">
               ✚
             </span>
             <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight truncate">
+              <h1 className="text-base sm:text-2xl font-bold tracking-tight truncate">
                 {store.name || 'Shree Shyam Medical Store'}
               </h1>
-              <p className="text-emerald-100 text-xs sm:text-sm">
+              <p className="hidden sm:block text-emerald-100 text-sm">
                 All types of Medicines, Blood test &amp; store details
               </p>
             </div>
@@ -129,9 +129,9 @@ export default function Public() {
           {phone && (
             <a
               href={`tel:${phone}`}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-emerald-800 px-3.5 py-2 text-xs font-medium text-white hover:bg-emerald-900 shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-md bg-emerald-800 px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs font-medium text-white hover:bg-emerald-900 shrink-0 whitespace-nowrap"
             >
-              Call Store
+              Call<span className="hidden sm:inline"> Store</span>
             </a>
           )}
         </div>
@@ -395,13 +395,22 @@ export default function Public() {
 
         {tab === 'owner' && (
           <section className="space-y-4">
-            <div className="bg-white border border-slate-200 rounded-lg p-5">
-              <h2 className="text-base font-semibold text-slate-900 mb-2">
-                About the owner
-              </h2>
-              <p className="text-sm text-slate-600 whitespace-pre-line leading-relaxed">
-                {store.about || 'Not added yet.'}
-              </p>
+            <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-col sm:flex-row gap-4 items-start">
+              {store.photo && (
+                <img
+                  src={store.photo}
+                  alt={store.owner || 'Store owner'}
+                  className="h-24 w-24 rounded-lg border border-slate-200 object-cover shrink-0"
+                />
+              )}
+              <div>
+                <h2 className="text-base font-semibold text-slate-900 mb-2">
+                  About the owner
+                </h2>
+                <p className="text-sm text-slate-600 whitespace-pre-line leading-relaxed">
+                  {store.about || 'Not added yet.'}
+                </p>
+              </div>
             </div>
 
             <div className="bg-white border border-slate-200 rounded-lg p-5">
