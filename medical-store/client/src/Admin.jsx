@@ -601,9 +601,12 @@ export default function Admin() {
               id="qr"
               className="inline-block rounded-lg border border-slate-200 bg-white p-5 text-slate-900"
             >
-              <QRCodeCanvas value={location.origin} size={220} marginSize={4} />
+              <QRCodeCanvas value="https://medical-store-oie3.onrender.com" size={220} marginSize={4} />
               <p className="mt-3 text-sm font-medium text-slate-700">
                 Scan to see our medicine stock
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                https://medical-store-oie3.onrender.com
               </p>
             </div>
             <div className="mt-5">
