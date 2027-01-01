@@ -104,13 +104,13 @@ export default function Public() {
   ];
 
   const tabClass = active =>
-    `flex-1 sm:flex-none px-4 sm:px-5 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${active
+    `flex-1 sm:flex-none px-2.5 sm:px-5 py-2 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${active
       ? 'bg-emerald-700 text-white'
       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen w-full overflow-x-hidden flex flex-col bg-slate-50 text-slate-900">
       <header className="bg-emerald-700 text-white border-b border-emerald-800">
         <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-3 sm:py-5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -156,7 +156,7 @@ export default function Public() {
         <div
           role="tablist"
           aria-label="Store sections"
-          className="inline-flex w-full sm:w-auto rounded-lg bg-white border border-slate-200 p-1"
+          className="flex w-full sm:inline-flex sm:w-auto rounded-lg bg-white border border-slate-200 p-1"
         >
           <button
             role="tab"
